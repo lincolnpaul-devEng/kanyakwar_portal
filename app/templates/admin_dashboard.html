@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">Kanyakwar Displacement Dashboard</h2>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Full Name</th>
+          <!-- Added a dedicated column for Phone Number -->
+          <th>Phone Number</th>
+          <th>Gender / Age</th>
+          <th>Land Owner Details</th>
+          <th>Land Use Details</th>
+          <th>Children Details</th>
+          <th>Location</th>
+          <th>Photo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ user.full_name }}</td>
+          <!-- Display the user's phone number -->
+          <td>{{ user.phone }}</td>
+          <td>{{ user.gender }}<br>{{ user.age }}</td>
+          <td>
+            {{ user.landowner_name }} <br>
+            {{ user.landowner_gender }}, {{ user.landowner_age }} <br>
+            Status: {{ user.landowner_status }}
+          </td>
+          <td>
+             Crops: {{ user.crops }} <br>
+             Occupation: {{ user.occupation }}
+          </td>
+          <td>
+            Children: {{ user.children }} <br>
+            {% if user.child_deceased %} 
+              <span class="text-danger">Deceased child</span>
+            {% else %} 
+              <span class="text-success">All alive</span>
+            {% endif %} <br>
+            Ages: {{ user.children_age }}
+          </td>
+          <td>
+            <a href="https://www.google.com/maps?q={{ user.latitude }},{{ user.longitude }}" target="_blank">
+              View on Map
+            </a><br>
+            <small class="text-muted">Lat: {{ user.latitude }}</small><br> 
+            <small class="text-muted">Lng: {{ user.longitude }}</small>
+          </td>
+          <td>
+            {% if user.photo_filename %}
+              <img src="{{ url_for('static', filename='uploads/' + user.photo_filename) }}" width="100" alt="User photo" class="img-thumbnail">
+            {% else %}
+              <span class="text-muted">No photo</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="9" class="text-center">No users found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

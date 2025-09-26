@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}User Data Form{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <h2 class="mb-4">Add New User Information</h2>
+        <form method="POST" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+            
+            <fieldset class="mb-4">
+                <legend>Bio Data</legend>
+                <div class="mb-3">
+                    {{ form.full_name.label(class="form-label") }}
+                    {{ form.full_name(class="form-control") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.phone.label(class="form-label") }}
+                    {{ form.phone(class="form-control", placeholder="e.g., +254712345678") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.gender.label(class="form-label") }}
+                    {{ form.gender(class="form-select") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.age.label(class="form-label") }}
+                    {{ form.age(class="form-control") }}
+                </div>
+            </fieldset>
+            
+            <fieldset class="mb-4">
+                <legend>Land Ownership</legend>
+                <div class="mb-3">
+                    {{ form.landowner_name.label(class="form-label") }}
+                    {{ form.landowner_name(class="form-control") }}
+                </div>
+                 <div class="mb-3">
+                    {{ form.landowner_age.label(class="form-label") }}
+                    {{ form.landowner_age(class="form-control") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.landowner_gender.label(class="form-label") }}
+                    {{ form.landowner_gender(class="form-select") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.landowner_status.label(class="form-label") }}
+                    {{ form.landowner_status(class="form-select") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.crops.label(class="form-label") }}
+                    {{ form.crops(class="form-control") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.occupation.label(class="form-label") }}
+                    {{ form.occupation(class="form-control") }}
+                </div>
+            </fieldset>
+
+            <fieldset class="mb-4">
+                <legend>Relationship</legend>
+                <div class="mb-3">
+                    {{ form.children.label(class="form-label") }}
+                    {{ form.children(class="form-control") }}
+                </div>
+                <div class="mb-3 form-check">
+                    {{ form.child_deceased(class="form-check-input") }}
+                    {{ form.child_deceased.label(class="form-check-label") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.children_age.label(class="form-label") }}
+                    {{ form.children_age(class="form-control") }}
+                </div>
+            </fieldset>
+            
+            <fieldset class="mb-4">
+                <legend>Location & Photo</legend>
+                <!-- Hidden fields for automatic geolocation -->
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+
+                <div class="mb-3">
+                    {{ form.photo.label(class="form-label") }}
+                    {{ form.photo(class="form-control") }}
+                </div>
+            </fieldset>
+          
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            position => {
+                document.getElementById("latitude").value = position.coords.latitude;
+                document.getElementById("longitude").value = position.coords.longitude;
+            },
+            error => {
+                console.error("Error detecting location:", error);
+                alert("Could not detect location. Please allow location access.");
+            }
+        );
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+});
+</script>
+{% endblock %}
